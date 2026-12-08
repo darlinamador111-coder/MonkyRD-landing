@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monky RD</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@400;500;600;700;800&family=Orbitron:wght@600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#05060a;
+  min-height:100vh;
+  overflow:hidden;
+  color:#fff;
+  cursor:none;
+  font-family:'Montserrat',Arial,Helvetica,sans-serif;
+}
+
+/* ===== CURSOR GAMER ===== */
+html,body,a,button,input,[role="button"],.intro-arrow,.lang-option,.design-item{
+  cursor:none !important;
+}
+#customCursor{
+  position:fixed;
+  top:0;left:0;
+  width:26px;height:26px;
+  pointer-events:none;
+  z-index:10022;
+  transform:translate(-2px,-2px);
+  filter:drop-shadow(0 0 6px rgba(20,241,217,.85)) drop-shadow(0 0 12px rgba(176,108,255,.55));
+  transition:transform .12s ease, filter .15s ease, opacity .2s ease;
+  opacity:0;
+}
+#customCursor.visible{opacity:1;}
+#customCursor.hover{
+  transform:translate(-2px,-2px) scale(1.14);
+  filter:drop-shadow(0 0 10px rgba(20,241,217,1)) drop-shadow(0 0 18px rgba(176,108,255,.9));
+}
+#customCursor.clicking{
+  transform:translate(-2px,-2px) scale(.86);
+}
+#cursorAura{
+  position:fixed;
+  top:0;left:0;
+  width:34px;height:34px;
+  border:1.5px solid rgba(20,241,217,.65);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:10021;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 14px rgba(20,241,217,.3), inset 0 0 8px rgba(176,108,255,.25);
+  transition:width .2s ease, height .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+  opacity:0;
+}
+#cursorAura.visible{opacity:1;}
+#cursorAura.hover{
+  width:46px;height:46px;
+  border-color:#B06CFF;
+  box-shadow:0 0 20px rgba(176,108,255,.65), inset 0 0 12px rgba(20,241,217,.35);
+}
+#cursorAura.clicking{
+  width:24px;height:24px;
+  border-color:#14f1d9;
+}
+.cursor-spark{
+  position:fixed;
+  width:5px;height:5px;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:10020;
+  transform:translate(-50%,-50%);
+  animation:sparkFade .45s ease-out forwards;
+}
+@keyframes sparkFade{
+  0%{opacity:.95;transform:translate(-50%,-50%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.15);}
+}
+.cursor-ripple{
+  position:fixed;
+  width:12px;height:12px;
+  border-radius:50%;
+  border:2px solid #14f1d9;
+  box-shadow:0 0 12px rgba(20,241,217,.8);
+  pointer-events:none;
+  z-index:10020;
+  transform:translate(-50%,-50%);
+  animation:cursorRipple .48s ease-out forwards;
+}
+@keyframes cursorRipple{
+  0%{width:10px;height:10px;opacity:1;}
+  100%{width:54px;height:54px;opacity:0;}
+}
+@media (hover:none), (pointer:coarse){
+  #customCursor,#cursorAura,.cursor-spark,.cursor-ripple{display:none !important;}
+  html,body,a,button,input{cursor:auto !important;}
+}
+
+/* ===== INTRO ===== */
+#enterScreen{
+  position:fixed;inset:0; display:flex;justify-content:center;align-items:center;
+  background:url('FondoINC.png') center/cover no-repeat;
+  z-index:999;
+}
+#enterScreen::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(8,6,18,.42) 0%,rgba(4,4,10,.78) 100%);
+}
+#introParticles{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+.intro-brand{
+  position:absolute;
+  top:24px;
+  left:32px;
+  z-index:2;
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  color:#14f1d9;
+  text-shadow:0 0 12px rgba(20,241,217,.4);
+  user-select:none;
+}
+.enter-content{
+  position:relative;z-index:2;text-align:center;padding:0 20px;max-width:640px;
+}
+.intro-title{
+  font-family:'Rajdhani','Montserrat',sans-serif;
+  font-size:clamp(42px,5.5vw,60px);
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#14f1d9;
+  text-shadow:0 0 26px rgba(20,241,217,.45);
+  line-height:1.05;
+  margin-bottom:10px;
+}
+.intro-subtitle{
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.88);
+  margin-bottom:26px;
+  text-shadow:0 2px 10px rgba(0,0,0,.85);
+}
+.intro-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.intro-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:38px;
+  padding:0 24px;
+  border-radius:999px;
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease, filter .22s ease;
+}
+.intro-btn-primary{
+  background:linear-gradient(135deg,#18f5dc 0%,#06d6ba 100%);
+  color:#051412;
+  border:none;
+  box-shadow:0 0 22px rgba(20,241,217,.45), inset 0 1px 1px rgba(255,255,255,.35);
+}
+.intro-btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 30px rgba(20,241,217,.75), inset 0 1px 1px rgba(255,255,255,.45);
+  filter:brightness(1.06);
+}
+.intro-btn-outline{
+  background:transparent;
+  color:#14f1d9;
+  border:1.5px solid rgba(20,241,217,.8);
+  box-shadow:0 0 12px rgba(20,241,217,.14);
+}
+.intro-btn-outline:hover{
+  transform:translateY(-2px);
+  background:rgba(20,241,217,.12);
+  border-color:#14f1d9;
+  box-shadow:0 0 22px rgba(20,241,217,.42);
+}
+.intro-btn i{
+  font-size:12.5px;
+  line-height:1;
+}
+.intro-arrow{
+  position:absolute;
+  bottom:26px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  color:#14f1d9;
+  font-size:16px;
+  opacity:.85;
+  cursor:pointer;
+  animation:bounceArrow 2s ease-in-out infinite;
+}
+@keyframes bounceArrow{
+  0%,100%{transform:translate(-50%,0);}
+  50%{transform:translate(-50%,6px);}
+}
+
+/* ===== SELECTOR DE IDIOMA ===== */
+.lang-dropdown-container{
+  position:fixed;
+  top:20px;
+  right:24px;
+  z-index:1005;
+}
+.lang-toggle-btn{
+  background:rgba(10,12,18,.72);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
+  backdrop-filter:blur(8px);
+  transition:all .22s ease;
+}
+.lang-toggle-btn:hover{
+  background:rgba(20,24,34,.88);
+  border-color:rgba(20,241,217,.65);
+}
+.lang-toggle-btn .flag,
+.lang-option .flag{
+  width:18px;
+  height:13px;
+  object-fit:cover;
+  border-radius:2px;
+}
+.lang-toggle-btn .chevron-icon{
+  font-size:10px;
+  color:#bbb;
+  transition:transform .22s ease;
+}
+.lang-dropdown-container.active .chevron-icon{
+  transform:rotate(180deg);
+}
+.lang-dropdown-menu{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  background:rgba(12,14,20,.95);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  padding:6px 0;
+  min-width:108px;
+  display:none;
+  flex-direction:column;
+  box-shadow:0 10px 28px rgba(0,0,0,.85);
+  backdrop-filter:blur(10px);
+}
+.lang-dropdown-container.active .lang-dropdown-menu{
+  display:flex;
+  animation:fadeInDown .2s ease forwards;
+}
+@keyframes fadeInDown{
+  from{opacity:0;transform:translateY(-8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.lang-option{
+  padding:8px 14px;
+  color:#ccc;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:600;
+  transition:all .2s;
+}
+.lang-option:hover{
+  background:rgba(20,241,217,.12);
+  color:#fff;
+}
+.lang-option.active{
+  color:#14f1d9;
+}
+
+/* ===== PANTALLA PRINCIPAL Y CORREA MIS DISEÑOS ===== */
+#mainScreen{
+  position:fixed;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding:80px 28px 22px;
+  background:radial-gradient(circle at 50% 25%, rgba(176,108,255,.14) 0%, rgba(20,241,217,.06) 35%, #05060a 78%);
+  opacity:0;
+  transition:opacity .5s ease;
+  z-index:100;
+}
+#mainScreen.show{
+  display:flex;
+  opacity:1;
+}
+/* ===== ANIMACIONES DE FONDO WEB ===== */
+.bg-cyber-grid{
+  position:absolute;
+  inset:-20%;
+  background-image:
+    linear-gradient(rgba(20,241,217,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176,108,255,.06) 1px, transparent 1px);
+  background-size:56px 56px;
+  transform:perspective(650px) rotateX(58deg) translateY(10%);
+  transform-origin:center bottom;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.85) 10%, transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.85) 10%, transparent 72%);
+  animation:gridFlow 14s linear infinite;
+  pointer-events:none;
+  z-index:0;
+}
+@keyframes gridFlow{
+  0%{background-position:0 0, 0 0;}
+  100%{background-position:0 56px, 0 56px;}
+}
+.bg-aurora-waves{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.bg-aurora-waves::before,
+.bg-aurora-waves::after{
+  content:'';
+  position:absolute;
+  width:55vw;
+  height:55vw;
+  max-width:700px;
+  max-height:700px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.24;
+  animation:auroraDrift 16s ease-in-out infinite alternate;
+}
+.bg-aurora-waves::before{
+  top:-18%;
+  left:-10%;
+  background:radial-gradient(circle, rgba(176,108,255,.55), transparent 70%);
+}
+.bg-aurora-waves::after{
+  top:10%;
+  right:-12%;
+  background:radial-gradient(circle, rgba(20,241,217,.45), rgba(34,255,110,.18), transparent 70%);
+  animation-delay:-8s;
+}
+@keyframes auroraDrift{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(6vw,4vh) scale(1.12);}
+  100%{transform:translate(-4vw,8vh) scale(.94);}
+}
+#mainBgCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+/* ===== BARRA SUPERIOR TIPO STORE / CYBER NAVBAR ===== */
+.social-dock{
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:8px 15px;
+  max-width:92vw;
+  border-radius:11px;
+  background:rgba(6,7,11,.92);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 10px 28px rgba(0,0,0,.72);
+  backdrop-filter:blur(14px);
+  z-index:10;
+}
+.social-dock::before{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  border-radius:14px;
+  border:1px dashed rgba(255,255,255,.11);
+  pointer-events:none;
+}
+.dock-brand{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  user-select:none;
+  white-space:nowrap;
+}
+.dock-brand-icon{
+  width:15px;
+  height:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:12px;
+  filter:drop-shadow(0 0 6px rgba(20,241,217,.55));
+}
+.dock-brand-text{
+  font-family:'Chakra Petch',sans-serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:12.5px;
+  letter-spacing:.9px;
+  text-transform:uppercase;
+}
+.dock-brand-main{
+  color:#14f1d9;
+  text-shadow:0 0 12px rgba(20,241,217,.45);
+}
+.dock-brand-dot{
+  color:#5f6678;
+  margin:0 3px;
+}
+.dock-brand-sub{
+  color:#9ca3af;
+}
+.dock-sep{
+  width:1px;
+  height:14px;
+  border-left:1px dashed rgba(255,255,255,.14);
+  flex-shrink:0;
+}
+.dock-links{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.social-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+  font-family:'Orbitron',sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.25px;
+  text-transform:uppercase;
+  color:#8f95a6;
+  padding:2px 0;
+  white-space:nowrap;
+  transition:color .22s ease, text-shadow .22s ease;
+}
+.social-btn::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  transform:translateX(-50%) scale(0);
+  width:3.5px;
+  height:3.5px;
+  border-radius:50%;
+  background:var(--brand-color, #14f1d9);
+  box-shadow:0 0 7px var(--brand-color, #14f1d9);
+  opacity:0;
+  transition:transform .22s ease, opacity .22s ease;
+}
+.social-btn:hover{
+  color:#fff;
+  text-shadow:0 0 10px var(--brand-glow, rgba(20,241,217,.5));
+}
+.social-btn:hover::after{
+  opacity:1;
+  transform:translateX(-50%) scale(1);
+}
+.social-yt{--brand-color:#ff3b5c;--brand-glow:rgba(255,59,92,.65);}
+.social-pp{--brand-color:#29a8ff;--brand-glow:rgba(41,168,255,.65);}
+.social-dc{--brand-color:#8b7bff;--brand-glow:rgba(139,123,255,.7);}
+.social-tt{--brand-color:#14f1d9;--brand-glow:rgba(20,241,217,.7);}
+.dock-action{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:transparent;
+  border:none;
+  font-family:'Orbitron',sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:#9ca3af;
+  cursor:pointer;
+  padding:2px 0;
+  white-space:nowrap;
+  transition:color .22s ease, text-shadow .22s ease;
+}
+.dock-action i{
+  font-size:11px;
+  color:#8b92a3;
+  transition:color .22s ease;
+}
+.dock-action:hover{
+  color:#fff;
+  text-shadow:0 0 10px rgba(20,241,217,.45);
+}
+.dock-action:hover i{
+  color:#14f1d9;
+}
+/* ===== REPRODUCTOR DE MÚSICA (NEGRO Y BLANCO) ===== */
+.music-player{
+  position:absolute;
+  top:calc(100% - 267px);
+  left:calc(((50% + 200px + 100% - 94px) / 2) - 50px);
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  height:44px;
+  padding:0;
+  background:none;
+  border:none;
+  box-shadow:none;
+  z-index:11;
+}
+.music-player::before,
+.music-player::after{
+  display:none;
+}
+.mp-disc-wrap{
+  position:relative;
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  z-index:3;
+}
+.mp-crown{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:11px;
+  color:#fff;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.55));
+  z-index:5;
+}
+.mp-disc{
+  position:relative;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:
+    conic-gradient(from 0deg, transparent 0 35deg, rgba(255,255,255,.3) 55deg, transparent 78deg, transparent 215deg, rgba(255,255,255,.2) 235deg, transparent 258deg),
+    repeating-radial-gradient(circle at 50% 50%, #000 0 2px, #1b1b1b 2px 3px);
+  border:2px solid #fff;
+  box-shadow:0 0 12px rgba(255,255,255,.22);
+  animation:mpSpin 5s linear infinite;
+  animation-play-state:paused;
+}
+.music-player.playing .mp-disc{
+  animation-play-state:running;
+}
+.mp-note{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:4;
+  font-size:12px;
+  color:#fff;
+}
+@keyframes mpSpin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+.mp-frame{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-left:10px;
+}
+.mp-info{
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+  min-width:0;
+  padding-left:10px;
+  border-left:1px solid rgba(255,255,255,.25);
+}
+.mp-title{
+  font-family:'Chakra Petch',sans-serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:13px;
+  line-height:1.1;
+  white-space:nowrap;
+  text-shadow:0 1px 8px rgba(0,0,0,.9);
+}
+.mp-title-a{
+  color:#fff;
+}
+.mp-title-b{
+  color:#a3a3a3;
+}
+.mp-sub{
+  font-size:9px;
+  font-weight:500;
+  color:#b5b5b5;
+  white-space:nowrap;
+  letter-spacing:.2px;
+}
+.mp-sub i{
+  color:#fff;
+  font-size:8px;
+  margin-left:2px;
+}
+.mp-eq{
+  display:none;
+  align-items:flex-end;
+  gap:2px;
+  height:24px;
+}
+.mp-eq span{
+  width:3px;
+  height:var(--h, 60%);
+  border-radius:1px;
+  background:linear-gradient(to top, #5c5c5c, #fff);
+  transform-origin:bottom;
+  animation:mpEq var(--d, 1s) ease-in-out infinite alternate;
+  animation-play-state:paused;
+}
+.music-player.playing .mp-eq span{
+  animation-play-state:running;
+}
+@keyframes mpEq{
+  0%{transform:scaleY(.22);}
+  100%{transform:scaleY(1);}
+}
+.mp-controls{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.mp-btn{
+  width:22px;
+  height:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:none;
+  color:#fff;
+  font-size:11px;
+  cursor:pointer;
+  transition:color .2s ease, transform .2s ease, background .2s ease;
+}
+.mp-btn:hover{
+  color:#bdbdbd;
+  transform:scale(1.15);
+}
+.mp-btn-play{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:#fff;
+  color:#000;
+  box-shadow:0 0 12px rgba(255,255,255,.35);
+}
+.mp-btn-play:hover{
+  color:#000;
+  background:#e2e2e2;
+  transform:scale(1.1);
+}
+.mp-sub,.mp-btn-prev,.mp-btn-next{
+  display:none;
+}
+.mp-volume{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding-left:10px;
+  border-left:1px solid rgba(255,255,255,.25);
+}
+.mp-vol-btn{
+  width:20px;
+  height:20px;
+  font-size:12px;
+}
+.mp-vol-range{
+  -webkit-appearance:none;
+  appearance:none;
+  width:76px;
+  height:4px;
+  margin:0;
+  border-radius:999px;
+  outline:none;
+  background:linear-gradient(to right, #fff 0%, #fff var(--val, 70%), rgba(255,255,255,.28) var(--val, 70%), rgba(255,255,255,.28) 100%);
+}
+.mp-vol-range::-webkit-slider-runnable-track{
+  height:4px;
+  background:transparent;
+}
+.mp-vol-range::-moz-range-track{
+  height:4px;
+  background:transparent;
+}
+.mp-vol-range::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:11px;
+  height:11px;
+  margin-top:-3.5px;
+  border-radius:50%;
+  background:#fff;
+  border:none;
+  box-shadow:0 0 8px rgba(255,255,255,.65);
+}
+.mp-vol-range::-moz-range-thumb{
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:#fff;
+  border:none;
+  box-shadow:0 0 8px rgba(255,255,255,.65);
+}
+@media (min-width:1500px){
+  .mp-sub{display:block;}
+  .mp-btn-prev,.mp-btn-next{display:flex;}
+  .mp-frame{gap:12px;}
+}
+@media (min-width:1750px){
+  .mp-eq{display:flex;}
+}
+@media (max-width:768px){
+  .music-player{right:auto;left:10px;top:14px;transform:none;}
+  .mp-volume{display:none;}
+  .verse-trigger{top:16px;left:auto;right:126px;transform:none;font-size:24px;}
+  .verse-trigger:hover{transform:scale(1.16) rotate(-8deg);}
+}
+/* ===== BOTÓN BIBLIA Y PANEL VERSÍCULO ===== */
+.verse-trigger{
+  position:absolute;
+  top:16px;
+  left:calc((50% + 200px + 100% - 94px) / 2);
+  transform:translateX(-50%);
+  background:transparent;
+  border:none;
+  font-size:28px;
+  line-height:1;
+  padding:2px;
+  z-index:11;
+  cursor:pointer;
+  filter:drop-shadow(0 0 10px rgba(212,175,55,.55));
+  transition:transform .25s ease, filter .25s ease;
+}
+.verse-trigger:hover{
+  transform:translateX(-50%) scale(1.18) rotate(-8deg);
+  filter:drop-shadow(0 0 16px rgba(255,215,0,.85));
+}
+#verseOverlay{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center, rgba(70,45,12,.72) 0%, rgba(3,2,1,.95) 70%);
+  backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;
+  transition:opacity .4s ease, visibility .4s ease;
+  z-index:10010;
+}
+#verseOverlay.show{opacity:1;visibility:visible;}
+#verseModal{
+  position:fixed;top:50%;left:50%;
+  width:min(94vw,820px);
+  max-height:94vh;overflow-y:auto;
+  padding:10px;
+  text-align:center;
+  transform:translate(-50%,-50%) scale(.85);
+  opacity:0;visibility:hidden;
+  transition:transform .5s ease, opacity .4s ease, visibility .5s ease;
+  z-index:10011;
+}
+#verseModal.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);}
+.verse-book{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#5a2a14,#2a1007 55%,#4a210f);
+  box-shadow:0 5px 9px rgba(0,0,0,.7), inset 0 0 0 2px #a8823a;
+}
+.verse-page{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:400px;
+  padding:34px clamp(18px,4vw,40px);
+  color:#3a2812;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.verse-left{
+  border-radius:8px 0 0 8px;
+  background:linear-gradient(90deg,#e8d5a8 0%,#f7ecce 25%,#f3e5c0 85%,#b99d68 100%);
+}
+.verse-right{
+  border-radius:0 8px 8px 0;
+  background:linear-gradient(90deg,#b99d68 0%,#f3e5c0 15%,#f7ecce 75%,#e8d5a8 100%);
+}
+.verse-cross{
+  position:relative;width:54px;height:82px;margin-bottom:26px;
+}
+.verse-cross::before,.verse-cross::after{
+  content:'';position:absolute;border-radius:2px;
+  background:linear-gradient(135deg,#d9b154,#7d5a17);
+}
+.verse-cross::before{left:22px;top:0;width:10px;height:82px;}
+.verse-cross::after{left:0;top:20px;width:54px;height:10px;}
+.verse-title{font-size:clamp(24px,3.6vw,34px);font-weight:400;line-height:1.2;}
+#verseModal .verse-ref{
+  margin-top:18px;padding-top:12px;
+  border-top:1px solid #a8823a;
+  font-size:17px;font-style:italic;color:#8a1c12;
+}
+#verseModal .verse-quote{font-size:clamp(20px,2.7vw,26px);line-height:1.65;}
+.btn-verse-close{
+  margin-top:18px;padding:11px 40px;
+  border:1px solid #c9a24d;border-radius:999px;
+  background:rgba(20,10,4,.75);color:#f3d98e;
+  font-family:Georgia,serif;font-size:16px;
+  transition:background .2s ease, color .2s ease;
+}
+.btn-verse-close:hover{background:#f3d98e;color:#2a1007;}
+@media (max-width:640px){
+  .verse-book{grid-template-columns:1fr;padding:9px;}
+  .verse-page{min-height:0;padding:24px 22px;}
+  .verse-left{border-radius:8px 8px 0 0;background:#f5e8c6;}
+  .verse-right{border-radius:0 0 8px 8px;background:#f3e5c0;border-top:2px solid #b99d68;}
+  .verse-cross{transform:scale(.7);margin:-8px 0 6px;}
+}
+.bottom-showcase{
+  position:relative;
+  z-index:2;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(22px,3vw,40px);
+  padding-top:14px;
+}
+.bottom-showcase::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg, transparent 0%, rgba(168,85,247,.32) 25%, rgba(20,241,217,.35) 50%, rgba(168,85,247,.32) 75%, transparent 100%);
+  pointer-events:none;
+}
+.bg-logo-wrap{
+  position:relative;
+  flex:0 0 auto;
+  width:clamp(105px,12vw,145px);
+  height:clamp(105px,12vw,145px);
+  margin-right:clamp(6px,2vw,24px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+  z-index:2;
+}
+.bg-logo-aura{
+  position:absolute;
+  inset:-15%;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(20,241,217,.18) 0%, rgba(176,108,255,.15) 45%, transparent 72%);
+  filter:blur(20px);
+  animation:auraPulse 4.5s ease-in-out infinite;
+}
+.bg-logo-ring{
+  position:absolute;
+  inset:-8%;
+  border-radius:50%;
+  border:1.5px dashed rgba(20,241,217,.45);
+  box-shadow:0 0 26px rgba(176,108,255,.25), inset 0 0 20px rgba(20,241,217,.14);
+  animation:ringSpin 20s linear infinite;
+}
+.bg-logo-img{
+  position:relative;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:.95;
+}
+@keyframes auraPulse{
+  0%,100%{transform:scale(.95);opacity:.65;}
+  50%{transform:scale(1.06);opacity:1;}
+}
+@keyframes ringSpin{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+.bg-luffy-wrap{
+  position:absolute;
+  top:-6%;
+  left:clamp(8px,2.5vw,44px);
+  height:clamp(320px,68vh,590px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+  z-index:1;
+}
+.bg-luffy-aura{
+  position:absolute;
+  top:26%;
+  left:10%;
+  right:10%;
+  bottom:8%;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.12) 0%, rgba(176,108,255,.16) 45%, transparent 72%);
+  filter:blur(22px);
+  animation:auraPulse 4.8s ease-in-out infinite;
+}
+.bg-luffy-img{
+  position:relative;
+  height:100%;
+  width:auto;
+  object-fit:contain;
+  opacity:.95;
+  animation:luffyFloat 5.6s ease-in-out infinite;
+}
+@keyframes luffyFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-10px) scale(1.02);}
+}
+/* ===== BLOQUE CENTRAL HERO (BIENVENIDOS + MONKY RD + PROFESIÓN) ===== */
+.hero-center-hud{
+  position:absolute;
+  top:52%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:10px;
+  z-index:4;
+  pointer-events:none;
+}
+.hero-center-hud::before{
+  content:'';
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:135%;
+  height:175%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center, rgba(20,241,217,.14) 0%, rgba(168,85,247,.1) 40%, transparent 70%);
+  filter:blur(18px);
+  z-index:-1;
+  animation:heroAura 6s ease-in-out infinite;
+}
+@keyframes heroAura{
+  0%,100%{opacity:.65;transform:translate(-50%,-50%) scale(.96);}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1.06);}
+}
+#mainScreen.show .hero-center-hud > *{
+  animation:heroRise .9s cubic-bezier(.22,1,.36,1) both;
+}
+#mainScreen.show .hero-center-hud > *:nth-child(1){animation-delay:.05s;}
+#mainScreen.show .hero-center-hud > *:nth-child(2){animation-delay:.18s;}
+#mainScreen.show .hero-center-hud > *:nth-child(3){animation-delay:.32s;}
+#mainScreen.show .hero-center-hud > *:nth-child(4){animation-delay:.46s;}
+@keyframes heroRise{
+  0%{opacity:0;transform:translateY(16px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+.hero-status-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 14px;
+  border-radius:999px;
+  background:linear-gradient(180deg, rgba(22,20,40,.88), rgba(8,8,16,.92));
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 0 0 1px rgba(168,85,247,.3), 0 8px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter:blur(10px);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.95);
+}
+.glass-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.glass-dot-purple{
+  background:#14f1d9;
+  box-shadow:0 0 0 0 rgba(20,241,217,.6);
+  animation:dotPing 2.2s ease-out infinite;
+}
+@keyframes dotPing{
+  0%{box-shadow:0 0 0 0 rgba(20,241,217,.6);}
+  70%{box-shadow:0 0 0 9px rgba(20,241,217,0);}
+  100%{box-shadow:0 0 0 0 rgba(20,241,217,0);}
+}
+.hero-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.hero-title-line{
+  position:relative;
+  width:clamp(26px,4.5vw,68px);
+  height:1px;
+  background:linear-gradient(90deg, transparent, rgba(20,241,217,.75));
+}
+.hero-title-line::after{
+  content:'';
+  position:absolute;
+  top:50%;
+  right:-3px;
+  width:6px;
+  height:6px;
+  transform:translateY(-50%) rotate(45deg);
+  background:#14f1d9;
+  box-shadow:0 0 10px #14f1d9;
+}
+.hero-title-line.right{
+  background:linear-gradient(270deg, transparent, rgba(192,132,252,.75));
+}
+.hero-title-line.right::after{
+  right:auto;
+  left:-3px;
+  background:#c084fc;
+  box-shadow:0 0 10px #c084fc;
+}
+.hero-center-title{
+  font-family:'Rajdhani','Montserrat',sans-serif;
+  font-size:clamp(32px,3.8vw,48px);
+  font-weight:700;
+  letter-spacing:5px;
+  padding-left:5px;
+  line-height:1;
+  text-transform:uppercase;
+  background:linear-gradient(100deg, #ffffff 0%, #14f1d9 25%, #c084fc 50%, #14f1d9 75%, #ffffff 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:titleShimmer 7s linear infinite;
+  filter:drop-shadow(0 0 20px rgba(20,241,217,.32)) drop-shadow(0 4px 14px rgba(0,0,0,.7));
+}
+@keyframes titleShimmer{
+  0%{background-position:0% 50%;}
+  100%{background-position:200% 50%;}
+}
+.hero-tagline{
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.62);
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+  margin-top:-2px;
+}
+.hero-role-hud{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 18px;
+  clip-path:polygon(11px 0%, calc(100% - 11px) 0%, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0% calc(100% - 11px), 0% 11px);
+  background:rgba(10,12,22,.88);
+  font-size:11px;
+  color:rgba(255,255,255,.88);
+  filter:drop-shadow(0 0 14px rgba(168,85,247,.38));
+}
+.hero-role-hud::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, rgba(168,85,247,.9), rgba(20,241,217,.9));
+  z-index:-2;
+}
+.hero-role-hud::after{
+  content:'';
+  position:absolute;
+  inset:1.4px;
+  clip-path:polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+  background:linear-gradient(160deg, rgba(18,15,32,.96), rgba(6,7,13,.99));
+  z-index:-1;
+}
+.hero-role-shine{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-60%;
+  width:38%;
+  background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.16) 50%, transparent 100%);
+  transform:skewX(-18deg);
+  animation:roleShine 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes roleShine{
+  0%,55%{left:-60%;}
+  100%{left:140%;}
+}
+.hero-role-hud i{
+  color:#c084fc;
+  font-size:12px;
+  filter:drop-shadow(0 0 6px rgba(192,132,252,.7));
+}
+.hero-role-label{
+  color:#c4b5fd;
+  font-weight:600;
+  letter-spacing:.3px;
+}
+.hud-sep{
+  color:rgba(255,255,255,.35);
+}
+.hero-role-hud strong{
+  color:#fff;
+  font-weight:700;
+  letter-spacing:.4px;
+}
+.bg-luna-wrap{
+  position:absolute;
+  top:26%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  height:clamp(220px,38vh,340px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+  z-index:1;
+}
+.bg-luna-aura{
+  position:absolute;
+  inset:18% 28%;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(220,238,255,.24) 0%, rgba(176,108,255,.14) 48%, transparent 74%);
+  filter:blur(18px);
+  animation:auraPulse 5s ease-in-out infinite;
+}
+.bg-luna-img{
+  position:relative;
+  height:100%;
+  width:auto;
+  object-fit:contain;
+  opacity:.95;
+  animation:lunaFloat 6s ease-in-out infinite;
+}
+@keyframes lunaFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-6px) scale(1.025);}
+}
+.bg-zoro-wrap{
+  position:absolute;
+  top:5.5%;
+  right:clamp(8px,2.5vw,44px);
+  height:clamp(275px,55vh,475px);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+  z-index:1;
+}
+.bg-zoro-aura{
+  position:absolute;
+  top:14%;
+  left:6%;
+  right:6%;
+  bottom:8%;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(34,255,110,.32) 0%, rgba(20,241,217,.16) 46%, transparent 72%);
+  filter:blur(26px);
+  animation:auraPulse 4.6s ease-in-out infinite;
+}
+.bg-zoro-img{
+  position:relative;
+  height:100%;
+  width:auto;
+  object-fit:contain;
+  opacity:.98;
+  filter:brightness(1.32) contrast(1.1);
+  animation:zoroFloat 5.8s ease-in-out infinite;
+}
+@keyframes zoroFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-10px) scale(1.02);}
+}
+.designs-section{
+  position:relative;
+  z-index:2;
+  flex:1;
+  min-width:0;
+}
+.designs-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(18px,2.2vw,23px);
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-0.3px;
+  margin-bottom:12px;
+}
+.designs-marquee{
+  position:relative;
+  width:100%;
+  border-radius:12px;
+  background:rgba(10,12,16,.85);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 14px 36px rgba(0,0,0,.65);
+  padding:15px 0;
+  overflow:hidden;
+}
+.designs-viewport{
+  width:100%;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image:linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+.designs-track{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding-right:20px;
+  width:max-content;
+  animation:designsMarquee 53s linear infinite;
+}
+.designs-marquee:hover .designs-track{
+  animation-play-state:paused;
+}
+@keyframes designsMarquee{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.design-item{
+  flex:0 0 auto;
+  height:105px;
+  aspect-ratio:16 / 9;
+  border-radius:8px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background:#0b0d13;
+  transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+.design-item:hover{
+  transform:scale(1.04);
+  border-color:rgba(20,241,217,.7);
+  box-shadow:0 0 22px rgba(20,241,217,.25);
+}
+.design-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+@media (max-width:960px){
+  .social-dock{gap:12px;padding:9px 14px;}
+  .dock-links{gap:14px;}
+  .dock-brand-text{font-size:13px;}
+  .social-btn,.dock-action{font-size:9.5px;letter-spacing:1.1px;}
+}
+@media (max-width:768px){
+  #mainScreen{padding:72px 16px 18px;}
+  .bottom-showcase{flex-direction:column-reverse;align-items:center;gap:14px;}
+  .bg-logo-wrap{width:115px;height:115px;margin-right:0;}
+  .bg-luffy-wrap{height:220px;left:0;top:0;}
+  .bg-zoro-wrap{height:185px;right:4px;top:6%;}
+  .bg-luna-wrap{height:150px;top:22%;left:50%;}
+  .hero-center-hud{top:46%;width:92vw;gap:10px;}
+  .hero-title-line{width:24px;}
+  .hero-center-title{font-size:30px;letter-spacing:4px;padding-left:4px;}
+  .hero-tagline{font-size:9px;letter-spacing:2px;}
+  .hero-role-hud{font-size:10.5px;padding:7px 16px;}
+  .social-dock{top:64px;flex-wrap:wrap;justify-content:center;gap:10px;padding:9px 12px;width:min(94vw,430px);}
+  .dock-brand,.dock-sep{display:none;}
+  .dock-links{gap:12px;flex-wrap:wrap;justify-content:center;}
+  .social-btn,.dock-action{font-size:9.5px;letter-spacing:1px;}
+  .designs-section{width:100%;max-width:100%;}
+  .design-item{height:85px;}
+  .designs-track{gap:14px;padding-right:14px;}
+}
+/* ===== GLOBO DISEÑOS ELITE (al lado del personaje) ===== */
+.elite-talk{
+  position:absolute;
+  left:98%;top:34%;
+  width:170px;
+  pointer-events:auto;
+  text-decoration:none;color:#fff;
+  font-family:'Montserrat',sans-serif;
+  animation:eliteFloat 3.2s ease-in-out infinite;
+}
+.elite-talk-inner{
+  display:block;position:relative;
+  transform-origin:left bottom;
+  transition:scale .2s ease;
+}
+#mainScreen.show .elite-talk-inner{animation:elitePop .6s .5s cubic-bezier(.175,.885,.32,1.4) both;}
+.elite-talk:hover .elite-talk-inner{scale:1.07;}
+.elite-talk-name{
+  position:relative;z-index:1;
+  display:inline-block;
+  margin-left:12px;padding:4px 11px;
+  border-radius:999px;
+  background:#f4707c;
+  font-size:8.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  box-shadow:0 0 14px rgba(244,112,124,.7);
+}
+.elite-talk-box{
+  display:block;
+  margin-top:-4px;padding:11px 12px 12px;
+  border-radius:12px;
+  background:rgba(8,8,10,.9);
+  font-size:10.5px;font-weight:600;line-height:1.4;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.elite-talk-cloud{
+  position:absolute;right:-12px;bottom:-12px;
+  min-width:30px;padding:3px 8px;
+  border-radius:999px;
+  background:#fff;color:#111;
+  text-align:center;font-size:8.5px;font-weight:800;
+}
+.elite-talk-cloud::before,.elite-talk-cloud::after{
+  content:'';position:absolute;z-index:-1;
+  border-radius:50%;background:#fff;
+}
+.elite-talk-cloud::before{width:14px;height:14px;left:5px;top:-4px;}
+.elite-talk-cloud::after{width:11px;height:11px;right:5px;top:-3px;}
+@keyframes eliteFloat{50%{transform:translateY(-12px);}}
+@keyframes elitePop{from{opacity:0;transform:scale(.2);}to{opacity:1;transform:scale(1);}}
+@media (max-width:768px){
+  .elite-talk{left:14%;top:80%;width:132px;}
+  .elite-talk-box{padding:8px 9px 10px;font-size:9px;}
+  .elite-talk-name{font-size:7.5px;padding:3px 9px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .elite-talk,#mainScreen.show .elite-talk-inner{animation:none;}
+}
+/* Globo La Ruta: mismo estilo, al lado izquierdo del otro personaje */
+.elite-talk.ruta-talk{left:auto;right:98%;}
+.ruta-talk .elite-talk-inner{transform-origin:right bottom;}
+.ruta-talk .elite-talk-name{white-space:pre;display:table;margin-left:auto;margin-right:12px;}
+.ruta-talk .elite-talk-cloud{right:auto;left:-12px;}
+.ruta-talk .elite-talk-inner{transform-origin:right bottom;}
+@media (max-width:768px){
+  .elite-talk.ruta-talk{left:auto;right:18%;top:63%;}
+}
+.elite-talk{scale:.87;}
+/* Globo Instagram: encima de la línea de "Mis Diseños" */
+.elite-talk.insta-talk{left:calc(20vw - 28px);top:auto;bottom:calc(100% + 18px);}
+.insta-talk .elite-talk-name{white-space:pre;}
+@media (max-width:768px){
+  .elite-talk.insta-talk{left:0;top:22px;bottom:auto;width:112px;}
+}
+/* ===== VER DISEÑO EN GRANDE ===== */
+#lightbox{
+  position:fixed;inset:0;
+  display:flex;justify-content:center;align-items:center;
+  background:rgba(3,3,8,.93);
+  backdrop-filter:blur(6px);
+  opacity:0;visibility:hidden;
+  transition:opacity .3s ease, visibility .3s ease;
+  z-index:10012;
+}
+#lightbox.show{opacity:1;visibility:visible;}
+#lightboxImg{
+  width:min(92vw,1200px);height:84vh;
+  object-fit:contain;
+  transform:scale(.85);
+  transition:transform .35s ease;
+}
+#lightbox.show #lightboxImg{transform:scale(1);}
+#lightboxClose{
+  position:absolute;top:18px;right:22px;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.4);
+  background:#f4707c;color:#fff;
+  font-size:28px;line-height:1;
+  z-index:1;
+  transition:transform .2s ease;
+}
+#lightboxClose:hover{transform:scale(1.12);}
+/* ===== CONTADOR DE VISUALIZACIONES ===== */
+.view-counter{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 16px;
+  border-radius:999px;
+  border:1px solid rgba(20,241,217,.35);
+  background:rgba(10,10,20,.7);
+  font-size:11px;font-weight:600;letter-spacing:.6px;
+  color:rgba(255,255,255,.75);
+}
+.view-counter i{color:#14f1d9;}
+.view-counter strong{color:#fff;font-size:13px;}
+#mainScreen.show .hero-center-hud > *:nth-child(5){animation-delay:.6s;}
+/* Reproductor en la portada, debajo de ENTRAR y YOUTUBE */
+#introMusicSlot{display:flex;justify-content:center;margin-top:30px;min-height:56px;}
+#introMusicSlot .music-player{
+  position:relative !important;
+  top:auto !important;left:auto !important;right:auto !important;
+  transform:none !important;
+}
+#introMusicSlot .mp-volume{display:flex;}
+.verse-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+@media (max-width:768px){
+  .verse-trigger{top:19px;left:auto !important;right:112px;transform:none;font-size:24px;}
+  .verse-trigger:hover{transform:scale(1.16) rotate(-8deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="cursorAura"></div>
+<div id="customCursor">
+  <svg viewBox="0 0 28 28" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 2L23 12.5L13.8 15.2L10.5 24.5L3 2Z" fill="#070B12" stroke="#14F1D9" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M7 7L17.5 12.5L12.5 14L10.5 19.5L7 7Z" fill="#B06CFF" fill-opacity="0.55"/>
+  </svg>
+</div>
+
+<!-- Selector de idioma -->
+<div class="lang-dropdown-container" id="langContainer">
+  <button type="button" class="lang-toggle-btn" id="langToggleBtn">
+    <img src="https://flagcdn.com/w20/do.png" alt="DO" class="flag">
+    <span class="lang-text">DO</span>
+    <i class="fa-solid fa-chevron-down chevron-icon"></i>
+  </button>
+  <div class="lang-dropdown-menu">
+    <a href="#" class="lang-option active" data-lang="DO">
+      <img src="https://flagcdn.com/w20/do.png" alt="DO" class="flag">
+      <span>DO</span>
+    </a>
+    <a href="#" class="lang-option" data-lang="PT">
+      <img src="https://flagcdn.com/w20/br.png" alt="PT" class="flag">
+      <span>PT</span>
+    </a>
+    <a href="#" class="lang-option" data-lang="EN">
+      <img src="https://flagcdn.com/w20/us.png" alt="EN" class="flag">
+      <span>EN</span>
+    </a>
+    <a href="#" class="lang-option" data-lang="DE">
+      <img src="https://flagcdn.com/w20/de.png" alt="DE" class="flag">
+      <span>DE</span>
+    </a>
+    <a href="#" class="lang-option" data-lang="FR">
+      <img src="https://flagcdn.com/w20/fr.png" alt="FR" class="flag">
+      <span>FR</span>
+    </a>
+    <a href="#" class="lang-option" data-lang="IT">
+      <img src="https://flagcdn.com/w20/it.png" alt="IT" class="flag">
+      <span>IT</span>
+    </a>
+  </div>
+</div>
+
+<!-- Pantalla de inicio -->
+<div id="enterScreen">
+  <canvas id="introParticles"></canvas>
+  <div class="intro-brand">MONKY RD</div>
+  <div class="enter-content">
+    <h1 class="intro-title">MONKY RD</h1>
+    <p class="intro-subtitle" data-i18n="card_subtitle">Streamer • Gamer • Creador de Contenido</p>
+    <div class="intro-buttons">
+      <button type="button" id="enterBtn" class="intro-btn intro-btn-primary">
+        <i class="fas fa-right-to-bracket"></i>
+        <span data-i18n="btn_enter">ENTRAR</span>
+      </button>
+      <a href="https://www.youtube.com/@Monky_RD" target="_blank" rel="noopener noreferrer" id="youtubeBtn" class="intro-btn intro-btn-outline">
+        <i class="fab fa-youtube"></i>
+        <span data-i18n="btn_youtube">YOUTUBE</span>
+      </a>
+    </div>
+    <div id="introMusicSlot"></div>
+  </div>
+  <div class="intro-arrow" id="introArrow" aria-label="Entrar">
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</div>
+
+<!-- Pantalla principal -->
+<main id="mainScreen">
+  <div class="bg-cyber-grid" aria-hidden="true"></div>
+  <div class="bg-aurora-waves" aria-hidden="true"></div>
+  <canvas id="mainBgCanvas" aria-hidden="true"></canvas>
+
+  <div class="bg-luffy-wrap">
+    <div class="bg-luffy-aura" aria-hidden="true"></div>
+    <img src="Luffy.png" alt="" class="bg-luffy-img">
+    <a href="https://disenoselite.store/" class="elite-talk" target="_blank" rel="noopener noreferrer">
+      <span class="elite-talk-inner">
+        <span class="elite-talk-name">Diseños Elite</span>
+        <span class="elite-talk-box" data-i18n="elite_msg">Entra a ver mi tienda de diseños 🔥</span>
+        <span class="elite-talk-cloud" aria-hidden="true">GO</span>
+      </span>
+    </a>
+  </div>
+  <div class="bg-luna-wrap" aria-hidden="true">
+    <div class="bg-luna-aura"></div>
+    <img src="Luna.png" alt="" class="bg-luna-img">
+  </div>
+  <div class="hero-center-hud">
+    <span class="hero-status-badge">
+      <span class="glass-dot glass-dot-purple"></span>
+      <span data-i18n="discord_welcome">Bienvenidos A Mi Web</span>
+    </span>
+    <div class="hero-title-wrap">
+      <span class="hero-title-line" aria-hidden="true"></span>
+      <h1 class="hero-center-title">MONKY RD</h1>
+      <span class="hero-title-line right" aria-hidden="true"></span>
+    </div>
+    <p class="hero-tagline" data-i18n="card_subtitle">Streamer • Gamer • Creador de Contenido</p>
+    <div class="hero-role-hud">
+      <span class="hero-role-shine" aria-hidden="true"></span>
+      <i class="fas fa-crown"></i>
+      <span class="hero-role-label" data-i18n="discord_role_label">Profesión</span>
+      <span class="hud-sep">·</span>
+      <strong data-i18n="discord_role_value">Designer Grafico</strong>
+    </div>
+    <div class="view-counter">
+      <i class="fas fa-eye" aria-hidden="true"></i>
+      <strong id="viewCount">...</strong>
+      <span data-i18n="views_label">Visualizaciones</span>
+    </div>
+  </div>
+  <div class="bg-zoro-wrap">
+    <div class="bg-zoro-aura" aria-hidden="true"></div>
+    <img src="Zoro.png" alt="" class="bg-zoro-img">
+    <a href="https://discord.gg/HyZkDGq56f" class="elite-talk ruta-talk" target="_blank" rel="noopener noreferrer">
+      <span class="elite-talk-inner">
+        <span class="elite-talk-name">L A   R U T A</span>
+        <span class="elite-talk-box" data-i18n="ruta_msg">Puedes unirte al discord de mi servidor de MTA : SA donde tenemos una experiencia inolvidable LA RUTA ROLEPLAY</span>
+        <span class="elite-talk-cloud" aria-hidden="true">GO</span>
+      </span>
+    </a>
+  </div>
+
+  <nav class="social-dock" aria-label="Navegación y redes">
+    <div class="dock-brand">
+      <span class="dock-brand-icon"><i class="fas fa-cube"></i></span>
+      <span class="dock-brand-text"><span class="dock-brand-main">MONKY</span><span class="dock-brand-dot">·</span><span class="dock-brand-sub">RD</span></span>
+    </div>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <div class="dock-links">
+      <a href="https://www.youtube.com/@Monky_RD" target="_blank" rel="noopener noreferrer" class="social-btn social-yt">YOUTUBE</a>
+      <a href="https://www.paypal.me/darlinamador" target="_blank" rel="noopener noreferrer" class="social-btn social-pp">PAYPAL</a>
+      <a href="https://discord.gg/cgFMbCGZrf" target="_blank" rel="noopener noreferrer" class="social-btn social-dc">DISCORD</a>
+      <a href="https://www.tiktok.com/@monky_rd01" target="_blank" rel="noopener noreferrer" class="social-btn social-tt">TIKTOK</a>
+    </div>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="backIntroBtn" class="dock-action">
+      <i class="fas fa-gamepad"></i>
+      <span data-i18n="nav_home">INICIO</span>
+    </button>
+  </nav>
+
+  <button type="button" id="verseBtn" class="verse-trigger" aria-label="Versículo">📖</button>
+
+  <div class="music-player" id="musicPlayer">
+    <div class="mp-disc-wrap" aria-hidden="true">
+      <i class="fas fa-crown mp-crown"></i>
+      <div class="mp-disc"></div>
+      <i class="fas fa-music mp-note"></i>
+    </div>
+    <div class="mp-frame">
+      <div class="mp-info">
+        <span class="mp-title"><span class="mp-title-a">Monky</span> <span class="mp-title-b">RD</span></span>
+        <span class="mp-sub"><span data-i18n="player_sub">Disfruta la experiencia...</span> <i class="fas fa-heart"></i></span>
+      </div>
+      <div class="mp-eq" id="mpEq" aria-hidden="true"></div>
+      <div class="mp-controls">
+        <button type="button" class="mp-btn mp-btn-prev" id="mpPrev" aria-label="Anterior"><i class="fas fa-backward-step"></i></button>
+        <button type="button" class="mp-btn mp-btn-play" id="mpPlay" aria-label="Reproducir / Pausar"><i class="fas fa-play"></i></button>
+        <button type="button" class="mp-btn mp-btn-next" id="mpNext" aria-label="Siguiente"><i class="fas fa-forward-step"></i></button>
+      </div>
+      <div class="mp-volume">
+        <button type="button" class="mp-btn mp-vol-btn" id="mpVolBtn" aria-label="Silenciar"><i class="fas fa-volume-high"></i></button>
+        <input type="range" id="mpVolume" class="mp-vol-range" min="0" max="100" value="40" autocomplete="off" aria-label="Volumen">
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-showcase">
+    <a href="https://www.instagram.com/dr.ilx__?utm_source=qr&amp;evlk=MWZweXo3M2tiaDh0MQ==" class="elite-talk insta-talk" target="_blank" rel="noopener noreferrer">
+      <span class="elite-talk-inner">
+        <span class="elite-talk-name">I N S T A G R A M</span>
+        <span class="elite-talk-box" data-i18n="insta_msg">Ven ven que tu lo que eres chismoso</span>
+        <span class="elite-talk-cloud" aria-hidden="true">GO</span>
+      </span>
+    </a>
+    <section class="designs-section">
+      <h2 class="designs-title" data-i18n="designs_title">Mis Diseños</h2>
+      <div class="designs-marquee">
+        <div class="designs-viewport">
+          <div class="designs-track">
+            <div class="design-item"><img src="1.png" alt="Diseño 1"></div>
+            <div class="design-item"><img src="2.png" alt="Diseño 2"></div>
+            <div class="design-item"><img src="3.png" alt="Diseño 3"></div>
+            <div class="design-item"><img src="4.png" alt="Diseño 4"></div>
+            <div class="design-item"><img src="5.png" alt="Diseño 5"></div>
+            <div class="design-item"><img src="6.png" alt="Diseño 6"></div>
+            <div class="design-item"><img src="7.png" alt="Diseño 7"></div>
+            <div class="design-item"><img src="1.png" alt="Diseño 1"></div>
+            <div class="design-item"><img src="2.png" alt="Diseño 2"></div>
+            <div class="design-item"><img src="3.png" alt="Diseño 3"></div>
+            <div class="design-item"><img src="4.png" alt="Diseño 4"></div>
+            <div class="design-item"><img src="5.png" alt="Diseño 5"></div>
+            <div class="design-item"><img src="6.png" alt="Diseño 6"></div>
+            <div class="design-item"><img src="7.png" alt="Diseño 7"></div>
+            <div class="design-item" aria-hidden="true"><img src="1.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="2.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="3.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="4.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="5.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="6.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="7.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="1.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="2.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="3.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="4.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="5.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="6.png" alt=""></div>
+            <div class="design-item" aria-hidden="true"><img src="7.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bg-logo-wrap" aria-hidden="true">
+      <div class="bg-logo-aura"></div>
+      <div class="bg-logo-ring"></div>
+      <img src="logo.png" alt="" class="bg-logo-img">
+    </div>
+  </div>
+</main>
+
+<div id="verseOverlay"></div>
+<div id="verseModal" role="dialog" aria-modal="true" aria-labelledby="verseTitle">
+  <div class="verse-book">
+    <div class="verse-page verse-left">
+      <div class="verse-cross" aria-hidden="true"></div>
+      <h2 class="verse-title" id="verseTitle" data-i18n="verse_title">Palabra de Vida</h2>
+      <div class="verse-ref" id="verseRef">Juan 14:6</div>
+    </div>
+    <div class="verse-page verse-right">
+      <span id="verseText" data-i18n="gift_verse" hidden>El Señor Jesús dijo, “Yo soy el camino, y la verdad, y la vida; nadie viene al Padre sino por mí” (Juan 14:6).</span>
+      <p class="verse-quote" id="verseQuote">El Señor Jesús dijo, “Yo soy el camino, y la verdad, y la vida; nadie viene al Padre sino por mí”</p>
+    </div>
+  </div>
+  <div class="verse-actions">
+    <button type="button" class="btn-verse-close" id="verseMoreBtn" data-i18n="verse_more">Ver Más</button>
+    <button type="button" class="btn-verse-close" id="verseCloseBtn" data-i18n="gift_close">Cerrar</button>
+  </div>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Diseño en grande">
+  <button type="button" id="lightboxClose" aria-label="Cerrar">&times;</button>
+  <img id="lightboxImg" alt="Diseño en grande">
+</div>
+
+<audio id="clickSound">
+  <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const translations = {
+  DO: {
+    verse_more: "Ver Más",
+    views_label: "Visualizaciones",
+    insta_msg: "Ven ven que tu lo que eres chismoso",
+    ruta_msg: "Puedes unirte al discord de mi servidor de MTA : SA donde tenemos una experiencia inolvidable LA RUTA ROLEPLAY",
+    elite_msg: "Entra a ver mi tienda de diseños 🔥",
+    btn_enter: "ENTRAR",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Creador de Contenido",
+    designs_title: "Mis Diseños",
+    nav_home: "INICIO",
+    player_sub: "Disfruta la experiencia...",
+    discord_welcome: "Bienvenidos A Mi Web",
+    discord_role_label: "Profesión",
+    discord_role_value: "Designer Grafico",
+    gift_verse: "El Señor Jesús dijo, “Yo soy el camino, y la verdad, y la vida; nadie viene al Padre sino por mí” (Juan 14:6).",
+    gift_close: "Cerrar",
+    verse_title: "Palabra de Vida"
+  },
+  EN: {
+    verse_more: "See More",
+    views_label: "Views",
+    insta_msg: "Come on, come on, you are just nosy",
+    ruta_msg: "Join the Discord of my MTA : SA server, where we have an unforgettable experience: LA RUTA ROLEPLAY",
+    elite_msg: "Check out my design store 🔥",
+    btn_enter: "ENTER",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Content Creator",
+    designs_title: "My Designs",
+    nav_home: "HOME",
+    player_sub: "Enjoy the experience...",
+    discord_welcome: "Welcome To My Website",
+    discord_role_label: "Profession",
+    discord_role_value: "Graphic Designer",
+    gift_verse: "Jesus answered, “I am the way and the truth and the life. No one comes to the Father except through me.” (John 14:6).",
+    gift_close: "Close",
+    verse_title: "Word of Life"
+  },
+  PT: {
+    verse_more: "Ver Mais",
+    views_label: "Visualizações",
+    insta_msg: "Vem, vem, que você é muito curioso",
+    ruta_msg: "Entre no Discord do meu servidor de MTA : SA, onde temos uma experiência inesquecível: LA RUTA ROLEPLAY",
+    elite_msg: "Entre e veja minha loja de designs 🔥",
+    btn_enter: "ENTRAR",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Criador de Conteúdo",
+    designs_title: "Meus Designs",
+    nav_home: "INÍCIO",
+    player_sub: "Aproveite a experiência...",
+    discord_welcome: "Bem-vindos ao Meu Site",
+    discord_role_label: "Profissão",
+    discord_role_value: "Designer Gráfico",
+    gift_verse: "Respondeu Jesus: “Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai, a não ser por mim.” (João 14:6).",
+    gift_close: "Fechar",
+    verse_title: "Palavra de Vida"
+  },
+  DE: {
+    verse_more: "Mehr sehen",
+    views_label: "Aufrufe",
+    insta_msg: "Komm, komm, du bist ja ganz schön neugierig",
+    ruta_msg: "Komm auf den Discord meines MTA : SA Servers, wo wir ein unvergessliches Erlebnis bieten: LA RUTA ROLEPLAY",
+    elite_msg: "Schau dir meinen Design-Shop an 🔥",
+    btn_enter: "EINTRETEN",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Content Creator",
+    designs_title: "Meine Designs",
+    nav_home: "START",
+    player_sub: "Genieße das Erlebnis...",
+    discord_welcome: "Willkommen auf meiner Website",
+    discord_role_label: "Beruf",
+    discord_role_value: "Grafikdesigner",
+    gift_verse: "Jesus spricht zu ihm: „Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater denn durch mich.“ (Johannes 14,6).",
+    gift_close: "Schließen",
+    verse_title: "Wort des Lebens"
+  },
+  FR: {
+    verse_more: "Voir Plus",
+    views_label: "Vues",
+    insta_msg: "Viens, viens, toi tu es un vrai curieux",
+    ruta_msg: "Rejoins le Discord de mon serveur MTA : SA, où nous vivons une expérience inoubliable : LA RUTA ROLEPLAY",
+    elite_msg: "Viens voir ma boutique de designs 🔥",
+    btn_enter: "ENTRER",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Créateur de Contenu",
+    designs_title: "Mes Designs",
+    nav_home: "ACCUEIL",
+    player_sub: "Profite de l'expérience...",
+    discord_welcome: "Bienvenue sur mon site",
+    discord_role_label: "Profession",
+    discord_role_value: "Graphiste",
+    gift_verse: "Jésus lui dit : « Je suis le chemin, la vérité et la vie. Nul ne vient au Père que par moi. » (Jean 14:6).",
+    gift_close: "Fermer",
+    verse_title: "Parole de Vie"
+  },
+  IT: {
+    verse_more: "Vedi Altro",
+    views_label: "Visualizzazioni",
+    insta_msg: "Vieni, vieni, che sei proprio un curiosone",
+    ruta_msg: "Unisciti al Discord del mio server MTA : SA, dove viviamo un'esperienza indimenticabile: LA RUTA ROLEPLAY",
+    elite_msg: "Entra nel mio negozio di design 🔥",
+    btn_enter: "ENTRA",
+    btn_youtube: "YOUTUBE",
+    card_subtitle: "Streamer • Gamer • Creatore di Contenuti",
+    designs_title: "I Miei Design",
+    nav_home: "INIZIO",
+    player_sub: "Goditi l'esperienza...",
+    discord_welcome: "Benvenuti nel mio sito",
+    discord_role_label: "Professione",
+    discord_role_value: "Graphic Designer",
+    gift_verse: "Gesù gli disse: «Io sono la via, la verità e la vita. Nessuno viene al Padre se non per mezzo di me.» (Giovanni 14:6).",
+    gift_close: "Chiudi",
+    verse_title: "Parola di Vita"
+  }
+};
+
+function applyTranslations(langCode) {
+  const dict = translations[langCode];
+  if (!dict) return;
+
+  const htmlLangMap = { DO: "es", PT: "pt", EN: "en", DE: "de", FR: "fr", IT: "it" };
+  document.documentElement.lang = htmlLangMap[langCode] || "es";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+const langBtn = document.getElementById("langToggleBtn");
+const langContainer = document.getElementById("langContainer");
+const langOptions = document.querySelectorAll(".lang-option");
+let currentLang = localStorage.getItem("monky_lang");
+if (!currentLang || !translations[currentLang]) currentLang = "DO";
+
+function setLanguage(langCode) {
+  const targetOption = Array.from(langOptions).find(opt => opt.getAttribute("data-lang") === langCode);
+  if (!targetOption) return;
+
+  currentLang = langCode;
+  localStorage.setItem("monky_lang", langCode);
+
+  langOptions.forEach(opt => opt.classList.remove("active"));
+  targetOption.classList.add("active");
+
+  langBtn.querySelector(".flag").src = targetOption.querySelector(".flag").src;
+  langBtn.querySelector(".flag").alt = langCode;
+  langBtn.querySelector(".lang-text").textContent = langCode;
+
+  applyTranslations(langCode);
+}
+
+if (langBtn && langContainer) {
+  setLanguage(currentLang);
+
+  langBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    langContainer.classList.toggle("active");
+  });
+
+  document.addEventListener("click", e => {
+    if (!langContainer.contains(e.target)) {
+      langContainer.classList.remove("active");
+    }
+  });
+
+  langOptions.forEach(option => {
+    option.addEventListener("click", e => {
+      e.preventDefault();
+      const selectedLang = option.getAttribute("data-lang");
+      setLanguage(selectedLang);
+      langContainer.classList.remove("active");
+    });
+  });
+}
+</script>
+
+<script>
+const enter = document.getElementById("enterScreen");
+const mainScreen = document.getElementById("mainScreen");
+const enterBtn = document.getElementById("enterBtn");
+const introArrow = document.getElementById("introArrow");
+const youtubeBtn = document.getElementById("youtubeBtn");
+const cursor = document.getElementById("customCursor");
+const cursorAura = document.getElementById("cursorAura");
+const clickSound = document.getElementById("clickSound");
+
+// Cursor Gamer (puntero + aura suave + chispas + onda al click)
+let mouseX = -100, mouseY = -100;
+let auraX = -100, auraY = -100;
+let lastSparkTime = 0;
+
+function animateAura() {
+  auraX += (mouseX - auraX) * 0.2;
+  auraY += (mouseY - auraY) * 0.2;
+  cursorAura.style.left = auraX + "px";
+  cursorAura.style.top = auraY + "px";
+  requestAnimationFrame(animateAura);
+}
+animateAura();
+
+document.addEventListener("mousemove", e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX + "px";
+  cursor.style.top = mouseY + "px";
+  cursor.classList.add("visible");
+  cursorAura.classList.add("visible");
+
+  const interactive = e.target.closest("a, button, input, .lang-option, #introArrow, .design-item");
+  cursor.classList.toggle("hover", Boolean(interactive));
+  cursorAura.classList.toggle("hover", Boolean(interactive));
+
+  const now = performance.now();
+  if (now - lastSparkTime > 32) {
+    lastSparkTime = now;
+    const spark = document.createElement("div");
+    spark.className = "cursor-spark";
+    spark.style.left = mouseX + "px";
+    spark.style.top = mouseY + "px";
+    const isCyan = Math.random() > 0.45;
+    spark.style.background = isCyan ? "#14f1d9" : "#B06CFF";
+    spark.style.boxShadow = isCyan ? "0 0 8px #14f1d9" : "0 0 8px #B06CFF";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 450);
+  }
+});
+
+document.addEventListener("mousedown", e => {
+  cursor.classList.add("clicking");
+  cursorAura.classList.add("clicking");
+
+  const ripple = document.createElement("div");
+  ripple.className = "cursor-ripple";
+  ripple.style.left = e.clientX + "px";
+  ripple.style.top = e.clientY + "px";
+  document.body.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 480);
+});
+
+document.addEventListener("mouseup", () => {
+  cursor.classList.remove("clicking");
+  cursorAura.classList.remove("clicking");
+});
+
+document.addEventListener("mouseleave", () => {
+  cursor.classList.remove("visible");
+  cursorAura.classList.remove("visible");
+});
+
+// Entrar a la web (música desactivada por ahora)
+function enterSite() {
+  clickSound.currentTime = 0;
+  clickSound.play().catch(()=>{});
+  enter.style.display = "none";
+  mainScreen.classList.add("show");
+  if (typeof window.startMusicPlayer === "function") {
+    window.startMusicPlayer();
+  }
+  if (typeof window.startMainBgAnimation === "function") {
+    window.startMainBgAnimation();
+  }
+}
+
+enterBtn.onclick = enterSite;
+if (introArrow) introArrow.onclick = enterSite;
+
+youtubeBtn.onclick = () => {
+  clickSound.currentTime = 0;
+  clickSound.play().catch(()=>{});
+};
+
+document.querySelectorAll(".social-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    clickSound.currentTime = 0;
+    clickSound.play().catch(()=>{});
+  });
+});
+
+const backIntroBtn = document.getElementById("backIntroBtn");
+if (backIntroBtn) {
+  backIntroBtn.addEventListener("click", () => {
+    clickSound.currentTime = 0;
+    clickSound.play().catch(()=>{});
+    mainScreen.classList.remove("show");
+    enter.style.display = "flex";
+    if (typeof window.showIntroPlayer === "function") window.showIntroPlayer();
+    if (typeof window.startIntroParticles === "function") {
+      window.startIntroParticles();
+    }
+  });
+}
+</script>
+
+<script>
+// ❌ Bloquear clic derecho
+document.addEventListener("contextmenu", function(e){
+  e.preventDefault();
+});
+
+// ❌ Bloquear F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+document.addEventListener("keydown", function(e){
+  if (e.key === "F12") {
+    e.preventDefault();
+  }
+  if (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J")) {
+    e.preventDefault();
+  }
+  if (e.ctrlKey && e.key === "u") {
+    e.preventDefault();
+  }
+});
+</script>
+
+<script>
+/* ===== PARTICULAS SUBIENDO Y ABRIENDOSE ===== */
+(function () {
+  const canvas = document.getElementById("introParticles");
+  const enterScreen = document.getElementById("enterScreen");
+  if (!canvas || !enterScreen) return;
+
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  const PALETTE = [
+    [20, 241, 217],   // Cian neón
+    [176, 108, 255],  // Morado neón
+    [255, 88, 214]    // Magenta sutil
+  ];
+
+  class EmberParticle {
+    constructor(initial = false) {
+      this.reset(initial);
+    }
+
+    reset(initial = false) {
+      const centerBias = (Math.random() + Math.random()) / 2;
+      this.x = w * (0.1 + centerBias * 0.8);
+      this.y = initial
+        ? h * (0.35 + Math.random() * 0.65)
+        : h + Math.random() * 60;
+
+      this.baseRadius = Math.random() * 2.2 + 1.2;
+      this.baseGlow = this.baseRadius * (Math.random() * 2.8 + 3.2);
+      this.speedY = -(Math.random() * 0.95 + 0.45);
+      this.spreadDir = (this.x - w * 0.5) / (w * 0.5);
+      this.spreadSpeed = (Math.random() * 0.45 + 0.15) * this.spreadDir + (Math.random() - 0.5) * 0.25;
+      this.swayAmp = Math.random() * 0.35 + 0.1;
+      this.swayFreq = Math.random() * 0.02 + 0.008;
+      this.phase = Math.random() * Math.PI * 2;
+      this.maxAlpha = Math.random() * 0.55 + 0.35;
+      this.color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    }
+
+    update() {
+      this.phase += this.swayFreq;
+      this.y += this.speedY;
+      const progress = Math.max(0, Math.min(1, 1 - this.y / h));
+      this.x += this.spreadSpeed * (0.5 + progress * 1.4) + Math.sin(this.phase) * this.swayAmp;
+
+      if (this.y < h * 0.12 || this.x < -40 || this.x > w + 40) {
+        this.reset(false);
+      }
+    }
+
+    draw() {
+      const progress = Math.max(0, Math.min(1, 1 - this.y / h));
+      let alpha = this.maxAlpha;
+      if (progress < 0.12) {
+        alpha *= progress / 0.12;
+      } else if (progress > 0.55) {
+        alpha *= Math.max(0, (0.9 - progress) / 0.35);
+      }
+      if (alpha <= 0.01) return;
+
+      const [r, g, b] = this.color;
+      const glowRadius = this.baseGlow * (1 + progress * 0.75);
+
+      const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowRadius);
+      grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${alpha * 0.85})`);
+      grad.addColorStop(0.35, `rgba(${r}, ${g}, ${b}, ${alpha * 0.35})`);
+      grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, glowRadius, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.baseRadius * 0.65, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.9})`;
+      ctx.fill();
+    }
+  }
+
+  const count = Math.min(75, Math.max(38, Math.floor(window.innerWidth * 0.045)));
+  const embers = [];
+  for (let i = 0; i < count; i++) {
+    embers.push(new EmberParticle(true));
+  }
+
+  let running = false;
+  function loop() {
+    if (enterScreen.style.display === "none") {
+      running = false;
+      return;
+    }
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < embers.length; i++) {
+      embers[i].update();
+      embers[i].draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  window.startIntroParticles = function () {
+    if (running) return;
+    running = true;
+    loop();
+  };
+  window.startIntroParticles();
+})();
+</script>
+
+<script>
+/* ===== ANIMACIONES WEB PARA EL FONDO PRINCIPAL ===== */
+(function () {
+  const canvas = document.getElementById("mainBgCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let w = 0, h = 0;
+  let started = false;
+  let pointerX = -9999, pointerY = -9999;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  document.addEventListener("mousemove", e => {
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+  });
+
+  const COLORS = [
+    [20, 241, 217],   // Cian
+    [176, 108, 255],  // Morado
+    [34, 255, 110]    // Esmeralda
+  ];
+
+  const nodes = [];
+  const streaks = [];
+
+  function initNodes() {
+    nodes.length = 0;
+    const count = Math.min(58, Math.max(26, Math.floor((w * h) / 28000)));
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -(Math.random() * 0.35 + 0.12),
+        r: Math.random() * 1.8 + 1.1,
+        color: COLORS[i % COLORS.length],
+        alpha: Math.random() * 0.45 + 0.25
+      });
+    }
+  }
+
+  function spawnStreak() {
+    const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+    streaks.push({
+      x: Math.random() * w,
+      y: Math.random() * (h * 0.5),
+      len: Math.random() * 90 + 60,
+      speed: Math.random() * 5 + 4,
+      angle: Math.PI * 0.22 + (Math.random() - 0.5) * 0.15,
+      alpha: 0.65,
+      color: c
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    // Constelación interactiva + puntos flotantes
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+
+      if (a.y < -20) a.y = h + 20;
+      if (a.x < -20) a.x = w + 20;
+      if (a.x > w + 20) a.x = -20;
+
+      // Conexiones suaves entre nodos cercanos
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 135) {
+          const lineAlpha = (1 - dist / 135) * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${a.color[0]}, ${a.color[1]}, ${a.color[2]}, ${lineAlpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      // Conexión sutil con el cursor
+      const mdx = a.x - pointerX;
+      const mdy = a.y - pointerY;
+      const mdist = Math.hypot(mdx, mdy);
+      if (mdist < 160) {
+        const mAlpha = (1 - mdist / 160) * 0.26;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(pointerX, pointerY);
+        ctx.strokeStyle = `rgba(20, 241, 217, ${mAlpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${a.color[0]}, ${a.color[1]}, ${a.color[2]}, ${a.alpha})`;
+      ctx.fill();
+    }
+
+    // Estelas fugaces ocasionales
+    if (Math.random() < 0.015 && streaks.length < 3) {
+      spawnStreak();
+    }
+    for (let i = streaks.length - 1; i >= 0; i--) {
+      const s = streaks[i];
+      const dx = Math.cos(s.angle) * s.len;
+      const dy = Math.sin(s.angle) * s.len;
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x - dx, s.y - dy);
+      grad.addColorStop(0, `rgba(${s.color[0]}, ${s.color[1]}, ${s.color[2]}, ${s.alpha})`);
+      grad.addColorStop(1, `rgba(${s.color[0]}, ${s.color[1]}, ${s.color[2]}, 0)`);
+
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - dx, s.y - dy);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      s.x += Math.cos(s.angle) * s.speed;
+      s.y += Math.sin(s.angle) * s.speed;
+      s.alpha -= 0.012;
+      if (s.alpha <= 0 || s.x > w + 100 || s.y > h + 100) {
+        streaks.splice(i, 1);
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.startMainBgAnimation = function () {
+    if (started) return;
+    started = true;
+    resize();
+    initNodes();
+    window.addEventListener("resize", () => {
+      resize();
+      initNodes();
+    });
+    draw();
+  };
+})();
+</script>
+
+<script>
+/* ===== REPRODUCTOR DE MÚSICA ===== */
+(function () {
+  const audio = document.getElementById("bgMusic");
+  const player = document.getElementById("musicPlayer");
+  const playBtn = document.getElementById("mpPlay");
+  const prevBtn = document.getElementById("mpPrev");
+  const nextBtn = document.getElementById("mpNext");
+  const eq = document.getElementById("mpEq");
+  if (!audio || !player || !playBtn) return;
+
+  let userPaused = false;
+  audio.volume = 0.4;
+
+  // Control de volumen
+  const volRange = document.getElementById("mpVolume");
+  const volBtn = document.getElementById("mpVolBtn");
+  let lastVol = 40;
+  function updateVolUI(v) {
+    if (volRange) volRange.style.setProperty("--val", v + "%");
+    const volIcon = volBtn ? volBtn.querySelector("i") : null;
+    if (volIcon) {
+      volIcon.className = v === 0 ? "fas fa-volume-xmark" : (v < 50 ? "fas fa-volume-low" : "fas fa-volume-high");
+    }
+  }
+  if (volRange) {
+    volRange.addEventListener("input", () => {
+      const v = Number(volRange.value);
+      audio.volume = v / 100;
+      audio.muted = false;
+      if (v > 0) lastVol = v;
+      updateVolUI(v);
+    });
+  }
+  if (volBtn && volRange) {
+    volBtn.addEventListener("click", () => {
+      if (Number(volRange.value) > 0) {
+        lastVol = Number(volRange.value);
+        volRange.value = 0;
+        audio.volume = 0;
+        updateVolUI(0);
+      } else {
+        const v = lastVol || 40;
+        volRange.value = v;
+        audio.volume = v / 100;
+        updateVolUI(v);
+      }
+    });
+  }
+  if (volRange) volRange.value = 40;
+  updateVolUI(40);
+
+  // Barras del ecualizador (alturas y velocidades variadas)
+  if (eq) {
+    const heights = [28, 42, 62, 38, 80, 54, 96, 70, 46, 88, 58, 34, 66, 44, 26, 38];
+    heights.forEach((hgt, i) => {
+      const bar = document.createElement("span");
+      bar.style.setProperty("--h", hgt + "%");
+      bar.style.setProperty("--d", (0.55 + ((i * 37) % 70) / 100).toFixed(2) + "s");
+      eq.appendChild(bar);
+    });
+  }
+
+  function setPlayingUI(isPlaying) {
+    player.classList.toggle("playing", isPlaying);
+    const icon = playBtn.querySelector("i");
+    if (icon) icon.className = isPlaying ? "fas fa-pause" : "fas fa-play";
+  }
+
+  audio.addEventListener("play", () => setPlayingUI(true));
+  audio.addEventListener("pause", () => setPlayingUI(false));
+
+  playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      userPaused = false;
+      audio.play().catch(() => {});
+    } else {
+      userPaused = true;
+      audio.pause();
+    }
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      audio.currentTime = 0;
+      if (audio.paused) audio.play().catch(() => {});
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const target = audio.currentTime + 15;
+      if (isFinite(audio.duration) && target >= audio.duration - 1) {
+        audio.currentTime = 0;
+      } else {
+        audio.currentTime = target;
+      }
+      if (audio.paused) audio.play().catch(() => {});
+    });
+  }
+
+  // Horizontal: centrado entre la barra de acciones y el idioma.
+  // Vertical: justo encima de la línea que divide "Mis Diseños".
+  const dockEl = document.querySelector(".social-dock");
+  const langEl = document.getElementById("langContainer");
+  const showcaseEl = document.querySelector(".bottom-showcase");
+  const verseBtn = document.getElementById("verseBtn");
+  const verseOverlay = document.getElementById("verseOverlay");
+  const verseModal = document.getElementById("verseModal");
+  const verseCloseBtn = document.getElementById("verseCloseBtn");
+  const sfxClick = document.getElementById("clickSound");
+  let wasPlayingBeforeVerse = false;
+
+  function openVerse() {
+    if (!verseOverlay || !verseModal) return;
+    if (sfxClick) {
+      sfxClick.currentTime = 0;
+      sfxClick.play().catch(() => {});
+    }
+    wasPlayingBeforeVerse = !audio.paused;
+    if (wasPlayingBeforeVerse) audio.pause();
+    // Separa el texto y la cita según el idioma actual
+    const full = document.getElementById("verseText").textContent.trim();
+    const parts = full.match(/^(.*)\s\(([^()]+)\)\.?$/);
+    document.getElementById("verseQuote").textContent = parts ? parts[1] : full;
+    document.getElementById("verseRef").textContent = parts ? parts[2] : "";
+    verseOverlay.classList.add("show");
+    verseModal.classList.add("show");
+  }
+
+  function closeVerse() {
+    if (!verseOverlay || !verseModal) return;
+    if (sfxClick) {
+      sfxClick.currentTime = 0;
+      sfxClick.play().catch(() => {});
+    }
+    verseOverlay.classList.remove("show");
+    verseModal.classList.remove("show");
+    if (wasPlayingBeforeVerse && audio.paused) {
+      audio.play().catch(() => {});
+    }
+    wasPlayingBeforeVerse = false;
+  }
+
+  if (verseBtn) verseBtn.addEventListener("click", openVerse);
+  if (verseCloseBtn) verseCloseBtn.addEventListener("click", closeVerse);
+  if (verseOverlay) verseOverlay.addEventListener("click", closeVerse);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && verseModal && verseModal.classList.contains("show")) {
+      closeVerse();
+    }
+  });
+
+  function positionPlayer() {
+    if (window.innerWidth <= 768) {
+      player.style.left = "";
+      player.style.top = "";
+      if (verseBtn) verseBtn.style.left = "";
+      return;
+    }
+    if (!dockEl || !langEl) return;
+    const dockRight = dockEl.getBoundingClientRect().right;
+    const langLeft = langEl.getBoundingClientRect().left;
+    if (dockRight <= 0 || langLeft <= 0) return;
+    const midX = (dockRight + langLeft) / 2;
+    player.style.left = (midX - 50) + "px";
+    if (verseBtn) verseBtn.style.left = midX + "px";
+
+    if (showcaseEl) {
+      const lineY = showcaseEl.getBoundingClientRect().top;
+      if (lineY > 0) {
+        const playerH = player.offsetHeight || 44;
+        player.style.top = (lineY - playerH - 10) + "px";
+      }
+    }
+  }
+  window.addEventListener("resize", positionPlayer);
+  window.addEventListener("load", positionPlayer);
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(positionPlayer);
+    [dockEl, langEl, player, showcaseEl].forEach(el => { if (el) ro.observe(el); });
+  }
+  positionPlayer();
+  setTimeout(positionPlayer, 300);
+
+  // Se inicia al presionar ENTRAR (los navegadores exigen un clic del usuario)
+  // El mismo reproductor se muestra en la portada y dentro de la web,
+  // así el volumen y la pausa se mantienen al darle a ENTRAR
+  const introSlot = document.getElementById("introMusicSlot");
+  const mainHome = player.parentNode;
+  const mainNext = player.nextSibling;
+  if (introSlot) introSlot.appendChild(player);
+
+  window.showIntroPlayer = function () {
+    if (introSlot) introSlot.appendChild(player);
+  };
+
+  window.startMusicPlayer = function () {
+    mainHome.insertBefore(player, mainNext);
+    positionPlayer();
+    if (audio.paused && !userPaused) {
+      audio.play().catch(() => {});
+    }
+  };
+
+  // Intenta sonar al abrir la web. Si el navegador lo bloquea,
+  // arranca con el primer clic o tecla del visitante.
+  function firstGesture(e) {
+    if (e.target.closest && e.target.closest("#musicPlayer, #youtubeBtn")) return;
+    document.removeEventListener("click", firstGesture, true);
+    document.removeEventListener("keydown", firstGesture, true);
+    if (audio.paused && !userPaused) audio.play().catch(() => {});
+  }
+  document.addEventListener("click", firstGesture, true);
+  document.addEventListener("keydown", firstGesture, true);
+  audio.addEventListener("play", () => {
+    document.removeEventListener("click", firstGesture, true);
+    document.removeEventListener("keydown", firstGesture, true);
+  }, { once: true });
+  audio.play().catch(() => {});
+})();
+</script>
+
+<script>
+// Abrir un diseño en grande al hacerle click
+(function () {
+  const box = document.getElementById("lightbox");
+  const big = document.getElementById("lightboxImg");
+  const track = document.querySelector(".designs-track");
+  if (!box || !big || !track) return;
+  const close = () => box.classList.remove("show");
+
+  track.addEventListener("click", e => {
+    const item = e.target.closest(".design-item");
+    if (!item) return;
+    big.src = item.querySelector("img").src;
+    box.classList.add("show");
+  });
+  document.getElementById("lightboxClose").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+})();
+</script>
+<script>
+// Contador de visualizaciones (servicio gratuito Abacus)
+// Cada vez que alguien abre la web publicada suma 1.
+(function () {
+  const out = document.getElementById("viewCount");
+  if (!out) return;
+  // Si abres el archivo en tu PC solo muestra el número, sin sumar
+  const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  const action = local ? "get" : "hit";
+  fetch("https://abacus.jasoncameron.dev/" + action + "/monkyrd-web/visitas", { cache: "no-store" })
+    .then(r => {
+      if (local && r.status === 404) return { value: 0 };
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(d => { out.textContent = Number(d.value).toLocaleString("en-US"); })
+    .catch(() => { out.textContent = "--"; });
+})();
+</script>
+<script>
+// Botón "Ver Más": cambia de versículo en el idioma elegido
+(function () {
+  const extraVerses = {
+ "DO": [
+  [
+   "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+   "Juan 3:16"
+  ],
+  [
+   "Jehová es mi pastor; nada me faltará.",
+   "Salmos 23:1"
+  ],
+  [
+   "Todo lo puedo en Cristo que me fortalece.",
+   "Filipenses 4:13"
+  ],
+  [
+   "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+   "Mateo 11:28"
+  ],
+  [
+   "Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.",
+   "Proverbios 3:5"
+  ],
+  [
+   "Y sabemos que a los que a Dios aman, todas las cosas les ayudan a bien, es a saber, a los que conforme al propósito son llamados.",
+   "Romanos 8:28"
+  ]
+ ],
+ "EN": [
+  [
+   "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+   "John 3:16"
+  ],
+  [
+   "The Lord is my shepherd; I shall not want.",
+   "Psalm 23:1"
+  ],
+  [
+   "I can do all things through Christ which strengtheneth me.",
+   "Philippians 4:13"
+  ],
+  [
+   "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
+   "Matthew 11:28"
+  ],
+  [
+   "Trust in the Lord with all thine heart; and lean not unto thine own understanding.",
+   "Proverbs 3:5"
+  ],
+  [
+   "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.",
+   "Romans 8:28"
+  ]
+ ],
+ "PT": [
+  [
+   "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+   "João 3:16"
+  ],
+  [
+   "O Senhor é o meu pastor; nada me faltará.",
+   "Salmos 23:1"
+  ],
+  [
+   "Posso todas as coisas em Cristo que me fortalece.",
+   "Filipenses 4:13"
+  ],
+  [
+   "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.",
+   "Mateus 11:28"
+  ],
+  [
+   "Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento.",
+   "Provérbios 3:5"
+  ],
+  [
+   "E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.",
+   "Romanos 8:28"
+  ]
+ ],
+ "DE": [
+  [
+   "Also hat Gott die Welt geliebt, daß er seinen eingeborenen Sohn gab, auf daß alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben.",
+   "Johannes 3,16"
+  ],
+  [
+   "Der HERR ist mein Hirte; mir wird nichts mangeln.",
+   "Psalm 23,1"
+  ],
+  [
+   "Ich vermag alles durch den, der mich mächtig macht, Christus.",
+   "Philipper 4,13"
+  ],
+  [
+   "Kommet her zu mir alle, die ihr mühselig und beladen seid; ich will euch erquicken.",
+   "Matthäus 11,28"
+  ],
+  [
+   "Verlaß dich auf den HERRN von ganzem Herzen und verlaß dich nicht auf deinen Verstand.",
+   "Sprüche 3,5"
+  ],
+  [
+   "Wir wissen aber, daß denen, die Gott lieben, alle Dinge zum Besten dienen, denen, die nach dem Vorsatz berufen sind.",
+   "Römer 8,28"
+  ]
+ ],
+ "FR": [
+  [
+   "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.",
+   "Jean 3:16"
+  ],
+  [
+   "L'Éternel est mon berger : je ne manquerai de rien.",
+   "Psaume 23:1"
+  ],
+  [
+   "Je puis tout par celui qui me fortifie.",
+   "Philippiens 4:13"
+  ],
+  [
+   "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+   "Matthieu 11:28"
+  ],
+  [
+   "Confie-toi en l'Éternel de tout ton cœur, et ne t'appuie pas sur ta sagesse.",
+   "Proverbes 3:5"
+  ],
+  [
+   "Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.",
+   "Romains 8:28"
+  ]
+ ],
+ "IT": [
+  [
+   "Poiché Iddio ha tanto amato il mondo, che ha dato il suo unigenito Figliuolo, affinché chiunque crede in lui non perisca, ma abbia vita eterna.",
+   "Giovanni 3:16"
+  ],
+  [
+   "L'Eterno è il mio pastore, nulla mi mancherà.",
+   "Salmi 23:1"
+  ],
+  [
+   "Io posso ogni cosa in Colui che mi fortifica.",
+   "Filippesi 4:13"
+  ],
+  [
+   "Venite a me, voi tutti che siete travagliati ed aggravati, e io vi darò riposo.",
+   "Matteo 11:28"
+  ],
+  [
+   "Confidati nell'Eterno con tutto il cuore, e non t'appoggiare sul tuo discernimento.",
+   "Proverbi 3:5"
+  ],
+  [
+   "Or noi sappiamo che tutte le cose cooperano al bene di quelli che amano Dio, i quali son chiamati secondo il suo proponimento.",
+   "Romani 8:28"
+  ]
+ ]
+};
+  const quote = document.getElementById("verseQuote");
+  const ref = document.getElementById("verseRef");
+  const sfx = document.getElementById("clickSound");
+  let index = 0; // 0 = el versículo principal (Juan 14:6)
+  let first = null;
+
+  // Cada vez que se abre la Biblia vuelve al versículo principal
+  document.getElementById("verseBtn").addEventListener("click", () => {
+    index = 0;
+    first = [quote.textContent, ref.textContent];
+  });
+
+  document.getElementById("verseMoreBtn").addEventListener("click", () => {
+    const list = [first].concat(extraVerses[currentLang] || extraVerses.DO);
+    index = (index + 1) % list.length;
+    quote.textContent = "“" + list[index][0].replace(/^“|”$/g, "") + "”";
+    ref.textContent = list[index][1];
+    if (index === 0) quote.textContent = first[0];
+    if (sfx) { sfx.currentTime = 0; sfx.play().catch(() => {}); }
+  });
+})();
+</script>
+</body>
+</html>
